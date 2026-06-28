@@ -184,13 +184,18 @@ export default function LoginPage() {
                     : t.auth.signIn}
                 </Button>
 
-                <div className="relative py-1 text-center text-xs text-muted-foreground">
-                  <span className="bg-card px-2">{t.auth.or}</span>
-                  <div className="absolute inset-x-0 top-1/2 -z-10 h-px bg-border" />
-                </div>
-                <Button variant="outline" className="w-full" onClick={googleLogin}>
-                  {t.auth.continueWithGoogle}
-                </Button>
+                {/* Google OAuth — uncomment after configuring in Supabase */}
+                {false && (
+                  <>
+                    <div className="relative py-1 text-center text-xs text-muted-foreground">
+                      <span className="bg-card px-2">{t.auth.or}</span>
+                      <div className="absolute inset-x-0 top-1/2 -z-10 h-px bg-border" />
+                    </div>
+                    <Button variant="outline" className="w-full" onClick={googleLogin}>
+                      {t.auth.continueWithGoogle}
+                    </Button>
+                  </>
+                )}
                 {error && <p className="text-sm text-amber-600">{error}</p>}
               </>
             )}
